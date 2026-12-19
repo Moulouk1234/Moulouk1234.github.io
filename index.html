@@ -3,156 +3,252 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Moulouk El Fekih | AI Software Engineer</title>
-<meta name="description" content="Portfolio of Moulouk El Fekih, AI Software Engineer: Generative AI, NLP, Computer Vision, Full-Stack.">
+<title>Moulouk El Fekih | Data &amp; AI Engineer</title>
+<meta name="description" content="Portfolio of Moulouk El Fekih: Power BI dashboards and data pipelines, LLM/RAG and NLP systems, computer vision, and full-stack apps. Choose a view by role.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0b0d17;--bg2:#12152a;--card:#161a33;--text:#e8eaf6;--muted:#9aa0c3;--line:#262b52;--a:#7c6cff;--b:#22d3ee;--glow:rgba(124,108,255,.35)}
-@media (prefers-color-scheme:light){:root{--bg:#f6f7fd;--bg2:#eceefb;--card:#fff;--text:#161a33;--muted:#5b6188;--line:#dfe2f5;--glow:rgba(124,108,255,.25)}}
+:root{--bg:#f4f6f8;--surface:#fff;--ink:#101828;--muted:#586174;--line:#dde2ea;--ac:#0f766e;--ac-soft:#e0f2f0}
+:root[data-p="ai"]{--ac:#4338ca;--ac-soft:#e8e7fb}
+:root[data-p="fullstack"]{--ac:#b45309;--ac-soft:#fbeedd}
+@media (prefers-color-scheme:dark){
+:root{--bg:#0e131b;--surface:#161d28;--ink:#eef1f6;--muted:#9aa5b8;--line:#263040;--ac:#5eead4;--ac-soft:#12332f}
+:root[data-p="ai"]{--ac:#a5b4fc;--ac-soft:#23264d}
+:root[data-p="fullstack"]{--ac:#fbbf24;--ac-soft:#3b2d0e}}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
-body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
-a{color:inherit;text-decoration:none}
-.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
-.grad{background:linear-gradient(120deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
-nav{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
-nav b{font-weight:800;letter-spacing:.5px}
-nav ul{display:flex;gap:22px;list-style:none;font-size:14px;color:var(--muted)}
-nav ul a:hover{color:var(--text)}
-@media(max-width:700px){nav ul{display:none}}
-.hero{padding:90px 0 70px;position:relative;overflow:hidden}
-.hero:before{content:"";position:absolute;width:520px;height:520px;right:-120px;top:-120px;background:radial-gradient(circle,var(--glow),transparent 65%);z-index:-1}
-.hero .wrap{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:center}
-@media(max-width:800px){.hero .wrap{grid-template-columns:1fr;text-align:center}.hero .btns,.chips{justify-content:center}.avatar{margin:auto}}
-.tag{display:inline-block;font-size:13px;padding:6px 14px;border:1px solid var(--line);border-radius:99px;color:var(--muted);background:var(--card);margin-bottom:18px}
-h1{font-size:clamp(36px,6vw,60px);line-height:1.08;font-weight:800;letter-spacing:-1.5px}
-.hero p{color:var(--muted);font-size:18px;margin:18px 0 26px;max-width:560px}
-.btns{display:flex;gap:12px;flex-wrap:wrap}
-.btn{padding:12px 22px;border-radius:12px;font-weight:600;font-size:15px;border:1px solid var(--line);background:var(--card);transition:.2s}
-.btn:hover{transform:translateY(-2px);border-color:var(--a)}
-.btn.p{background:linear-gradient(120deg,var(--a),var(--b));color:#fff;border:0;box-shadow:0 8px 24px var(--glow)}
-.avatar{width:min(300px,70vw);aspect-ratio:1;border-radius:32px;background:linear-gradient(135deg,var(--a),var(--b));padding:4px;box-shadow:0 20px 60px var(--glow);position:relative}
-.avatar>*{width:100%;height:100%;border-radius:29px;object-fit:cover;display:flex;align-items:center;justify-content:center;background:var(--bg2);font-size:80px;font-weight:800}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:10px}
-@media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;text-align:center}
-.stat b{display:block;font-size:30px;font-weight:800}
-.stat span{font-size:13px;color:var(--muted)}
-section{padding:70px 0}
-h2{font-size:32px;font-weight:800;letter-spacing:-.8px;margin-bottom:8px}
-.sub{color:var(--muted);margin-bottom:32px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:20px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:12px;transition:.25s}
-.card:hover{transform:translateY(-5px);border-color:var(--a);box-shadow:0 14px 40px var(--glow)}
-.card small{color:var(--b);font-weight:600;letter-spacing:.6px;font-size:12px;text-transform:uppercase}
-.card h3{font-size:20px;line-height:1.3}
-.card p{color:var(--muted);font-size:15px;flex:1}
-.metric{font-weight:800;font-size:15px}
-.chips{display:flex;flex-wrap:wrap;gap:7px}
-.chip{font-size:12px;padding:4px 10px;border-radius:8px;background:var(--bg2);border:1px solid var(--line);color:var(--muted)}
-.links{display:flex;gap:14px;font-size:14px;font-weight:600}
-.links a{color:var(--a)}
-.links a:hover{text-decoration:underline}
-.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
-.skills .card h3{font-size:16px}
-.tl{border-left:2px solid var(--line);padding-left:24px;display:grid;gap:26px}
-.tl div{position:relative}
-.tl div:before{content:"";position:absolute;left:-31px;top:6px;width:12px;height:12px;border-radius:50%;background:linear-gradient(120deg,var(--a),var(--b));box-shadow:0 0 0 4px var(--bg)}
-.tl small{color:var(--muted)}
-.tl h4{font-size:17px}
-.tl p{color:var(--muted);font-size:15px}
-.contact{text-align:center;background:var(--bg2);border-radius:28px;padding:60px 24px;border:1px solid var(--line)}
-.contact p{color:var(--muted);margin:10px 0 26px}
-.contact .btns{justify-content:center}
-footer{text-align:center;color:var(--muted);font-size:13px;padding:34px 0}
-.rv{opacity:0;transform:translateY(24px);transition:.7s}
-.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{font:400 16px/1.6 "IBM Plex Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ac);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.1;letter-spacing:-.02em}
+.top{display:flex;justify-content:space-between;align-items:center;padding:22px 0;gap:16px;flex-wrap:wrap}
+.top b{font:700 18px "Bricolage Grotesque",sans-serif}
+.top nav{display:flex;gap:20px;font-size:14px;color:var(--muted)}
+.top nav a{text-decoration:none;cursor:pointer}.top nav a:hover{color:var(--ink)}
+.hero{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center;padding:36px 0 30px}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.photo{order:-1}}
+.role{color:var(--ac);font-weight:600;margin-bottom:14px}
+h1{font-size:clamp(34px,5.6vw,58px);font-weight:800;max-width:15em}
+.intro{color:var(--muted);font-size:18px;max-width:34em;margin:18px 0 0}
+.photo{width:190px;height:190px;border-radius:50%;object-fit:cover;border:4px solid var(--ac)}
+.switch{margin:26px 0 0}
+.switch p{font-size:14px;color:var(--muted);margin-bottom:8px}
+.seg{display:inline-flex;flex-wrap:wrap;gap:6px;padding:5px;background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.seg button{font:600 14px "IBM Plex Sans",sans-serif;padding:9px 16px;border:0;border-radius:10px;background:none;color:var(--muted);cursor:pointer}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--ac);color:var(--bg)}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-block;padding:11px 20px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-weight:600;font-size:15px;text-decoration:none}
+.btn:hover{border-color:var(--ac)}
+.btn.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.stats{display:flex;flex-wrap:wrap;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:30px 0 0}
+.stat{flex:1 1 180px;padding:20px 22px 20px 0}
+.stat b{display:block;font:800 34px "Bricolage Grotesque",sans-serif;color:var(--ac)}
+.stat span{font-size:14px;color:var(--muted)}
+section{padding:64px 0 0}
+h2{font-size:32px;font-weight:800}
+.sub{color:var(--muted);margin:8px 0 28px;max-width:40em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:22px}
+.pj{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.th{aspect-ratio:16/9;background:var(--ac-soft);border-bottom:1px solid var(--line)}
+.th img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.bd{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.pj h3{font-size:20px;font-weight:700}
+.res{font-weight:600;color:var(--ac);font-size:15px}
+.pj p{font-size:15px;color:var(--muted)}
+.tg{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin-top:auto}
+.tg li{font-size:12.5px;padding:3px 9px;border-radius:6px;background:var(--ac-soft)}
+.ln{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;font-weight:600;padding-top:4px}
+.ln a{color:var(--ac)}.ln span{color:var(--muted);font-weight:400}
+.more{margin-top:24px}
+.more button{font:600 15px "IBM Plex Sans",sans-serif;padding:11px 20px;border-radius:10px;border:1px solid var(--ink);background:none;color:var(--ink);cursor:pointer}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.sk{border-top:3px solid var(--line);padding-top:12px}
+.sk.hl{border-color:var(--ac)}
+.sk h3{font-size:17px;margin-bottom:8px}
+.sk p{font-size:15px;color:var(--muted)}
+.tl{border-left:2px solid var(--line);display:grid;gap:26px;padding-left:24px}
+.tl>div{position:relative}
+.tl>div:before{content:"";position:absolute;left:-31px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--ac)}
+.tl small{color:var(--muted);font-size:14px}
+.tl h3{font-size:19px;margin:2px 0 4px}
+.tl p{color:var(--muted);font-size:15px;max-width:44em}
+.edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.edu h3{font-size:18px;margin:2px 0 4px}.edu small{color:var(--muted)}.edu p{color:var(--muted);font-size:15px}
+.contact{margin-top:64px;padding:48px 28px;background:var(--ac-soft);border-radius:16px}
+.contact p{color:var(--muted);margin:10px 0 0;max-width:36em}
+footer{color:var(--muted);font-size:13px;padding:32px 0}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><b class="grad">MEF.</b>
-<ul><li><a href="#projects">Projects</a></li><li><a href="#skills">Skills</a></li><li><a href="#experience">Experience</a></li><li><a href="#contact">Contact</a></li></ul></div></nav>
+<div class="wrap">
+<header class="top"><b>Moulouk El Fekih</b>
+<nav aria-label="Sections"><a data-go="projects">Projects</a><a data-go="skills">Skills</a><a data-go="experience">Experience</a><a data-go="contact">Contact</a></nav></header>
 
-<header class="hero"><div class="wrap">
+<div class="hero">
 <div>
-<span class="tag">🟢 Open to AI Engineer / GenAI / ML roles</span>
-<h1>Hi, I’m Moulouk.<br><span class="grad">I turn AI models into real software.</span></h1>
-<p>AI Software Engineer building LLM and RAG applications, speech and vision systems, and the full-stack products around them. Engineering degree in Data Engineering &amp; Decision Systems, ENET’Com.</p>
-<div class="btns">
-<a class="btn p" href="#projects">View my work</a>
-<a class="btn" href="https://github.com/Moulouk1234" target="_blank" rel="noopener">GitHub</a>
-<a class="btn" href="https://www.linkedin.com/in/moulouk-el-fekih-624018214/" target="_blank" rel="noopener">LinkedIn</a>
-</div></div>
-<div class="avatar"><img src="profile.png" alt="Moulouk El Fekih" onerror="this.outerHTML='<div class=&quot;grad&quot;>MF</div>'"></div>
-</div></header>
+<p class="role" id="role"></p>
+<h1 id="headline"></h1>
+<p class="intro" id="intro"></p>
+<div class="switch"><p id="switchlabel">Choose the view that matches the role you are hiring for:</p>
+<div class="seg" id="seg" role="group" aria-labelledby="switchlabel"></div></div>
+<div class="cta" id="cta"></div>
+</div>
+<img class="photo" src="profile.png" alt="Portrait of Moulouk El Fekih" onerror="this.remove()">
+</div>
+<div class="stats" id="stats"></div>
 
-<div class="wrap"><div class="stats rv">
-<div class="stat"><b class="grad">6</b><span>languages in my voice-translation system</span></div>
-<div class="stat"><b class="grad">96%</b><span>accuracy, medical MRI model</span></div>
-<div class="stat"><b class="grad">4.39%</b><span>MAPE, energy demand forecasting</span></div>
-<div class="stat"><b class="grad">2</b><span>competitions won</span></div>
-</div></div>
-
-<section id="projects"><div class="wrap">
-<h2 class="rv">Featured <span class="grad">projects</span></h2>
-<p class="sub rv">Real problems, measurable results. Add your demo and code links in the <code>projects</code> list at the bottom of this file.</p>
+<section id="projects">
+<h2 id="ptitle">Projects</h2>
+<p class="sub" id="psub"></p>
 <div class="grid" id="grid"></div>
+<div class="more" id="more"></div>
+</section>
+
+<section id="skills"><h2>Skills</h2><p class="sub">The groups most relevant to the selected role come first.</p><div class="skills" id="skillgrid"></div></section>
+
+<section id="experience"><h2>Experience</h2><p class="sub">Internships and professional projects.</p><div class="tl" id="tl"></div></section>
+
+<section><h2>Education and achievements</h2><p class="sub"></p>
+<div class="edu">
+<div><small>2023 – 2026</small><h3>Engineering degree, Data and Decision Systems</h3><p>ENET’Com, Sfax, Tunisia</p></div>
+<div><small>2020 – 2023</small><h3>Bachelor’s degree, Information Systems Development</h3><p>ISET Nabeul, Tunisia</p></div>
+<div><small>Achievements</small><h3>Winner of MindShift and CodeWarriors</h3><p>Azure AI-900, DP-900 and MS-900 certified. Former Secretary General of the IEEE Student Branch.</p></div>
 </div></section>
 
-<section id="skills"><div class="wrap">
-<h2 class="rv">Tech <span class="grad">stack</span></h2><p class="sub rv">What I use to build and ship.</p>
-<div class="skills" id="skillgrid"></div>
-</div></section>
-
-<section id="experience"><div class="wrap">
-<h2 class="rv">Experience</h2><p class="sub rv">Internships and hands-on engineering work.</p>
-<div class="tl rv">
-<div><small>Feb – Jul 2026 · CED, Tunis</small><h4>AI, Data &amp; Security Engineer (Intern)</h4><p>Automated data classification and protection: Azure document extraction, hybrid zero-shot + LLM-as-a-Judge classification, PII detection, Outlook and browser-extension DLP, audit dashboard.</p></div>
-<div><small>Jul – Aug 2025 · IT-Direction, France</small><h4>AI &amp; NLP Engineer (Intern)</h4><p>Multilingual voice conversion: ASR, text cleaning, NMT and emotion-preserving text-to-speech.</p></div>
-<div><small>Jul – Aug 2025 · BIWARE, Tunis</small><h4>Data &amp; BI / AI Engineer (Intern)</h4><p>ADVANS operational dashboard with ETL and PowerApps integration; predictive multi-disease diagnostic system with Streamlit.</p></div>
-<div><small>2023 – 2024 · Express Display &amp; Vibracom</small><h4>Full-Stack Developer (Intern)</h4><p>Appointment-booking app generator with a Rasa assistant (Angular/Express) and a restaurant management system (Angular/Spring Boot).</p></div>
-</div></div></section>
-
-<section><div class="wrap">
-<h2 class="rv">Education &amp; <span class="grad">achievements</span></h2><p class="sub rv"></p>
-<div class="grid">
-<div class="card rv"><small>2023 – 2026</small><h3>Engineering Degree, Data &amp; Decision Systems</h3><p>ENET’Com, Sfax, Tunisia.</p></div>
-<div class="card rv"><small>2020 – 2023</small><h3>Bachelor’s, Information Systems Development</h3><p>ISET Nabeul, Tunisia.</p></div>
-<div class="card rv"><small>Achievements</small><h3>MindShift &amp; CodeWarriors winner</h3><p>Plus Azure AI-900, DP-900 and MS-900 certifications, and former Secretary General of the IEEE Student Branch.</p></div>
-</div></div></section>
-
-<section id="contact"><div class="wrap"><div class="contact rv">
-<h2>Let’s build something <span class="grad">intelligent</span></h2>
-<p>I’m looking for AI Engineer, Generative AI, ML and Full-Stack roles.</p>
-<div class="btns">
-<a class="btn p" href="mailto:elfekih123moulouk@gmail.com">Email me</a>
+<section id="contact"><div class="contact">
+<h2 id="ctitle"></h2><p id="ctext"></p>
+<div class="cta">
+<a class="btn main" href="mailto:elfekih123moulouk@gmail.com">Email me</a>
 <a class="btn" href="https://www.linkedin.com/in/moulouk-el-fekih-624018214/" target="_blank" rel="noopener">LinkedIn</a>
 <a class="btn" href="https://github.com/Moulouk1234" target="_blank" rel="noopener">GitHub</a>
-</div></div></div></section>
-
-<footer>© 2026 Moulouk El Fekih · Nabeul, Tunisia</footer>
+</div></div></section>
+<footer>© 2026 Moulouk El Fekih. Nabeul, Tunisia.</footer>
+</div>
 
 <script>
-/* ====== EDIT HERE: add demo / code links (leave "" to hide the button) ====== */
+/* =================== EDIT HERE =================== */
+const GH="https://github.com/Moulouk1234/", RAW="https://raw.githubusercontent.com/Moulouk1234/";
+// Put your CV file names here (upload the PDFs next to index.html). Leave "" to hide the button.
+const CV={all:"",data:"",ai:"",fullstack:""};
+
+// Profiles. Share a direct link per role, e.g. https://moulouk1234.github.io/#data
+const P={
+all:{label:"Everything",role:"Data & AI Engineer",
+ h:"I turn data into decisions and AI models into working software.",
+ intro:"Engineering graduate in Data and Decision Systems. I build dashboards and data pipelines, ML and LLM systems, and the apps around them.",
+ ptitle:"Selected projects",ctitle:"Let’s work together",ctext:"Open to data, AI and full-stack roles. Choose a view above to see the work that fits your team.",
+ stats:[["4.39%","MAPE, energy demand forecasting"],["96%","accuracy, MRI glioma model"],["6","languages in my voice-translation system"],["2","competitions won"]],
+ skills:["Data & BI","AI & ML","Generative AI","Languages","Cloud & DevOps","Web & Mobile"]},
+data:{label:"Data & BI",role:"Data Analyst · Business Intelligence",
+ h:"I build dashboards and pipelines that teams make decisions from.",
+ intro:"Power BI, SQL, Python and ETL applied to sales, lending and operations data, backed by forecasting and A/B testing work.",
+ ptitle:"Data and BI projects",ctitle:"Need someone who turns data into answers?",ctext:"Open to Data Analyst, BI Analyst and Analytics Engineer roles.",
+ stats:[["#","data and BI projects"],["4.39%","MAPE, energy demand forecasting"],["5","internships and professional projects"],["2","competitions won"]],
+ skills:["Data & BI","Languages","AI & ML","Cloud & DevOps","Generative AI","Web & Mobile"]},
+ai:{label:"AI & GenAI",role:"AI / GenAI Engineer",
+ h:"I turn AI models into working software.",
+ intro:"LLM and RAG applications, speech and vision systems, and the data and API work needed to ship them.",
+ ptitle:"AI and machine learning projects",ctitle:"Building something with AI?",ctext:"Open to AI Engineer, Generative AI and ML roles.",
+ stats:[["6","languages in my voice-translation system"],["96%","accuracy, MRI glioma model"],["92%","top-1 accuracy, waste classifier"],["#","AI and ML projects"]],
+ skills:["Generative AI","AI & ML","Cloud & DevOps","Languages","Data & BI","Web & Mobile"]},
+fullstack:{label:"Full-Stack",role:"Full-Stack Developer",
+ h:"I build complete products, from database to interface.",
+ intro:"Angular, Spring Boot, Express, Laravel and Android apps, with data and AI features built in.",
+ ptitle:"Full-stack projects",ctitle:"Looking for a developer who ships?",ctext:"Open to full-stack and software engineering roles.",
+ stats:[["#","full-stack projects"],["5","internships and professional projects"],["3","stacks: Angular, Spring Boot, Express"],["2","competitions won"]],
+ skills:["Web & Mobile","Languages","Cloud & DevOps","Data & BI","AI & ML","Generative AI"]}
+};
+
+// Projects. p = profiles it appears in, f = shown in the "Everything" view, img = [repo, file], links = [label, url]
+const R=n=>GH+n;
 const projects=[
-{k:"Enterprise AI · Security",t:"Intelligent Data Governance &amp; DLP Framework",d:"Classifies documents by department and sensitivity, detects PII and blocks unauthorized sharing through Outlook and browser extensions, with a full audit dashboard.",m:"Hybrid zero-shot + LLM-as-a-Judge",tags:["Azure OpenAI","Document Intelligence","Azure Functions","Logic Apps","PostgreSQL","Grafana"],demo:"",code:"",note:"Source private (enterprise)"},
-{k:"Speech AI · NLP",t:"VocalBridge: Voice Translation That Keeps Your Voice",d:"End-to-end pipeline of speech recognition, machine translation and voice-cloned speech that preserves speaker identity, emotion and prosody.",m:"6 languages supported",tags:["Whisper","Wav2Vec2","Coqui XTTS-v2","Docker","NMT"],demo:"",code:""},
-{k:"Medical AI · Mobile",t:"Glioma Detection &amp; Grading on Android",d:"MRI-based glioma detection and grading with TensorFlow Lite on-device inference and Grad-CAM explanations of each prediction.",m:"96% accuracy (MobileNet)",tags:["TensorFlow","CNN","TensorFlow Lite","Android","Grad-CAM"],demo:"",code:"https://github.com/Moulouk1234/Detection_Gliome_APP_Cote_Client",code2:"https://github.com/Moulouk1234/Detection_Gliome_APP_Cote_Serveur"},
-{k:"Predictive Analytics",t:"Electricity Demand Forecasting",d:"Compared SARIMA, Prophet and multivariate LSTM on PJM grid load data to support energy dispatching.",m:"4.39% MAPE (LSTM)",tags:["Python","LSTM","Prophet","SARIMA"],demo:"",code:""},
-{k:"Computer Vision",t:"Intelligent Waste Classification",d:"Transfer learning with MobileNetV2 and YOLOv11 classification to categorize waste images.",m:"92% top-1 (YOLOv11-cls)",tags:["TensorFlow","MobileNetV2","YOLOv11"],demo:"",code:""},
-{k:"Business Intelligence",t:"Bank Loan Portfolio Analytics",d:"Three-view Power BI report with DAX KPIs and dynamic filters for loan portfolio monitoring.",m:"3 interactive dashboards",tags:["Power BI","DAX","KPI Design"],demo:"",code:"https://github.com/Moulouk1234/Bank_loan_KPI"}
+{t:"Data Governance and DLP Framework",d:"Classifies documents by department and sensitivity, detects PII and controls sharing through Outlook and browser extensions, with an audit dashboard.",m:"Hybrid zero-shot + LLM-as-a-Judge",tags:["Azure OpenAI","Document Intelligence","Azure Functions","Logic Apps","PostgreSQL","Grafana"],p:["ai"],f:1,note:"Source private (enterprise)"},
+{t:"Automated Data Warehouse and Analytics Pipeline",d:"Automated ETL that loads e-commerce data into a warehouse model, schedules runs with Airflow and feeds a Power BI dashboard with RFM customer segmentation.",m:"Airflow → warehouse → Power BI",tags:["Python","Airflow","Data warehouse","Power BI","RFM"],p:["data"],f:1,img:["Automated-Data-Warehouse-Analytics-Pipeline","screenshots/Architecture diagram.png"],links:[["Code",R("Automated-Data-Warehouse-Analytics-Pipeline")]]},
+{t:"Retail Sales and Customer Insights",d:"Analysis of retail sales to find revenue trends, customer behaviour and top and bottom products, with a Power BI overview dashboard.",m:"EDA notebooks + Power BI dashboard",tags:["Python","Pandas","EDA","Power BI"],p:["data"],f:1,img:["Retail-Business-Intelligence-Customer-Analytics","dashboard/Overview.png"],links:[["Code",R("Retail-Business-Intelligence-Customer-Analytics")]]},
+{t:"E-Commerce Sales Dashboard",d:"Revenue, profit and sales-target reports in Power BI, built on order data prepared with SQL. Highlights profitable and loss-making segments.",m:"Revenue vs target and profit reports",tags:["Power BI","DAX","SQL"],p:["data"],img:["E-Commerce-Sales-Dashboard","E-Commerce Sales Profit.png"],links:[["Code and .pbix",R("E-Commerce-Sales-Dashboard")]]},
+{t:"E-Commerce A/B Testing",d:"Compared checkout conversion and revenue between the old and redesigned flow using statistical tests and customer segmentation.",m:"Conversion and revenue test with recommendations",tags:["Python","Statistics","A/B testing"],p:["data"],links:[["Code and report",R("E-Commerce-A-B-Testing-Revenue-Optimization")]]},
+{t:"Bank Loan Portfolio Dashboard",d:"Three-view Power BI report with DAX KPIs, dynamic filters and detail tables for monitoring a loan portfolio.",m:"3 interactive dashboards",tags:["Power BI","DAX","KPI design"],p:["data"],img:["Bank_loan_KPI","Capture1.PNG"],links:[["Code and .pbix",R("Bank_loan_KPI")]]},
+{t:"Electricity Demand Forecasting",d:"Compared SARIMA, Prophet and LSTM models on PJM grid load data, with anomaly detection and one dashboard per model.",m:"4.39% MAPE (multivariate LSTM)",tags:["Python","LSTM","Prophet","SARIMA"],p:["data","ai"],f:1,img:["Prediction_Consommation_Electrique_PJM_SARIMA_PROPHET_LSTM","lstm_multivar_dashboard.png"],links:[["Code and report",R("Prediction_Consommation_Electrique_PJM_SARIMA_PROPHET_LSTM")]]},
+{t:"VocalBridge: Voice Translation That Keeps Your Voice",d:"Speech recognition, machine translation and voice-cloned speech that preserves speaker identity, emotion and prosody.",m:"6 languages supported",tags:["Whisper","Wav2Vec2","Coqui XTTS-v2","Docker","NMT"],p:["ai"],f:1,links:[["Code",R("VOCAl_BRIDGE")]]},
+{t:"Health Q&A with RAG on the HPO Ontology",d:"Answers symptom questions by combining the Human Phenotype Ontology (SPARQL) with vector retrieval and an LLM, evaluated with RAGAS.",m:"Evaluated with RAGAS",tags:["RAG","SPARQL","Vector search","Ontology"],p:["ai"],f:1,img:["Syst-me-d-interrogation-s-mantique-pour-la-sant-","rag_hpo_sparql_final.png"],links:[["Code and report",R("Syst-me-d-interrogation-s-mantique-pour-la-sant-")]]},
+{t:"Glioma Detection and Grading on Android",d:"MRI-based glioma detection and grading with on-device TensorFlow Lite inference and Grad-CAM explanations.",m:"96% accuracy (MobileNet)",tags:["TensorFlow","CNN","TensorFlow Lite","Android","Grad-CAM"],p:["ai","fullstack"],f:1,img:["Detection_Gliome_APP_Cote_Client","Screenshot_20250413_014536.png"],links:[["Android app",R("Detection_Gliome_APP_Cote_Client")],["Server",R("Detection_Gliome_APP_Cote_Serveur")],["Model code",R("Detection_Gliome_APP_Python_Code")]]},
+{t:"Appointment Booking App Generator",d:"Generates customised booking apps for web and Android. Includes a Rasa assistant for user support and time-slot sync with the Exchange calendar through a secure proxy.",m:"Web and APK from one platform",tags:["Angular","Express.js","Rasa","NLP"],p:["fullstack","ai"],f:1,note:"Source private (internship)"},
+{t:"Naive RAG with FastAPI and Streamlit",d:"A minimal retrieval-augmented question-answering app with an API, a Streamlit interface, tests and a Dockerfile.",m:"Containerised RAG app",tags:["RAG","FastAPI","Streamlit","Docker"],p:["ai","fullstack"],img:["Rag_native","interface1.png"],links:[["Code",R("Rag_native")]]},
+{t:"Natural Language to SQL",d:"Three pipeline variants that turn questions into SQL queries, with dataset visualisation, a report and a presentation.",m:"3 pipeline approaches compared",tags:["Python","LLM","SQL"],p:["ai","data"],links:[["Code and report",R("Generation_Requetes_SQL")]]},
+{t:"Knowledge Graph Reasoning with Deep Learning",d:"Deep-learning models for reasoning over knowledge graphs, with data generation, training and evaluation modules and a written report.",m:"Full train and evaluate pipeline",tags:["Python","Deep learning","Knowledge graphs"],p:["ai"],img:["Knowledge-Graph-Reasoning-Deep-Learning","assets/main.png"],links:[["Code and report",R("Knowledge-Graph-Reasoning-Deep-Learning")]]},
+{t:"Image to Piano Music with Graph Neural Networks",d:"Turns images into graphs and uses a GNN to generate piano music, from dataset preparation to the final model.",m:"Image → graph → music",tags:["PyTorch","GNN","CNN + LSTM","Audio features"],p:["ai"],links:[["Code and report",R("Generation-d-un-audio-Music-Piano-partir-d-une-image")]]},
+{t:"Intelligent Waste Classification",d:"Transfer learning with MobileNetV2 and YOLOv11 classification to sort waste images by material.",m:"92% top-1 (YOLOv11-cls)",tags:["TensorFlow","MobileNetV2","YOLOv11"],p:["ai"],links:[["Code and report",R("Classification_Dechets-Computer-Vision-ML-DL-CODEPYTHON")]]},
+{t:"Multi-Disease Prediction App",d:"Streamlit app that predicts diabetes, heart disease, Parkinson’s disease and breast cancer from patient data with trained ML models.",m:"4 diseases in one app",tags:["Python","Streamlit","Scikit-learn"],p:["ai","data"],links:[["Code",R("Predict_Diseases_app")]]},
+{t:"Restaurant Management System",d:"Invoicing with supplements and automatic totals, employee roles and scheduling, and an analytics dashboard for sales, inventory and KPIs.",m:"Billing, staff and analytics in one app",tags:["Angular","Spring Boot"],p:["fullstack"],note:"Source private (internship)"},
+{t:"Smart Delivery and Route Optimization",d:"Dashboard for orders, delivery status and driver performance. Routes analysed with geolocation and Dijkstra’s algorithm, drivers assigned by live availability.",m:"Route and driver optimisation",tags:["Full-stack","Dijkstra","Geolocation","Dashboard"],p:["fullstack","data"],note:"Academic project"},
+{t:"Q&A Community Website",d:"A StackOverflow-style site built with Laravel where users ask and answer questions.",m:"Laravel web application",tags:["PHP","Laravel"],p:["fullstack"],links:[["Code",R("code_Competition")]]},
+{t:"LEGO Web Store",d:"Node.js and Express web store with controllers, routes and views.",m:"Express web application",tags:["Node.js","Express","JavaScript"],p:["fullstack"],links:[["Code",R("lego_webstore")]]}
 ];
-const skills={"Languages":["Python","SQL","Java","JavaScript","TypeScript","PHP"],"AI &amp; ML":["TensorFlow","PyTorch","Scikit-learn","Hugging Face","YOLO","GNN"],"Generative AI":["LLMs","RAG","Prompt Engineering","AI Agents","Ollama","Rasa"],"Cloud &amp; DevOps":["Azure OpenAI","AI Foundry","Functions","Logic Apps","Docker","CI/CD"],"Web &amp; Mobile":["Angular","React","Spring Boot","Express.js","Flutter","Android"],"Data &amp; BI":["Pandas","PostgreSQL","MongoDB","Power BI","Grafana","Streamlit"]};
-/* ============================================================================ */
-const chip=x=>`<span class="chip">${x}</span>`;
-document.getElementById("grid").innerHTML=projects.map(p=>`<article class="card rv"><small>${p.k}</small><h3>${p.t}</h3><p>${p.d}</p><div class="metric grad">${p.m}</div><div class="chips">${p.tags.map(chip).join("")}</div>
-<div class="links">${p.demo?`<a href="${p.demo}" target="_blank" rel="noopener">▶ Demo</a>`:""}${p.code?`<a href="${p.code}" target="_blank" rel="noopener">${p.code2?"Client code":"Code"} ↗</a>`:""}${p.code2?`<a href="${p.code2}" target="_blank" rel="noopener">Backend ↗</a>`:""}${p.note?`<span style="color:var(--muted);font-weight:500">${p.note}</span>`:""}</div></article>`).join("");
-document.getElementById("skillgrid").innerHTML=Object.entries(skills).map(([k,v])=>`<div class="card rv"><h3>${k}</h3><div class="chips">${v.map(chip).join("")}</div></div>`).join("");
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+
+const skills={
+"Data & BI":"Power BI, DAX, Power Query, Excel (pivot tables, XLOOKUP), SQL (CTEs, window functions), PostgreSQL, MySQL, MongoDB, ETL/ELT, Airflow, Pandas, Grafana, Streamlit, statistics",
+"AI & ML":"TensorFlow, PyTorch, Scikit-learn, Hugging Face, YOLO, GNN, time-series forecasting (SARIMA, Prophet, LSTM)",
+"Generative AI":"LLMs, RAG, prompt engineering, AI agents, Ollama, Rasa, LLM-as-a-Judge, RAGAS evaluation",
+"Languages":"Python, SQL, Java, JavaScript, TypeScript, PHP",
+"Cloud & DevOps":"Azure OpenAI, AI Foundry, Azure Functions, Logic Apps, Document Intelligence, Docker, CI/CD",
+"Web & Mobile":"Angular, React, Spring Boot, Express.js, Laravel, Flutter, Android"
+};
+
+const jobs=[
+{w:"Feb – Jul 2026 · CED, Tunis",t:"AI, Data and Security Engineering Intern",d:"Automated document extraction, hybrid zero-shot and LLM-as-a-Judge classification, PII detection, Outlook and browser-extension DLP, and an audit dashboard.",p:["ai","data"]},
+{w:"Jul – Aug 2025 · IT-Direction, France",t:"AI and NLP Intern",d:"Multilingual voice conversion: speech recognition, text cleaning, machine translation and emotion-preserving text-to-speech.",p:["ai"]},
+{w:"Jul 2025 · BIWARE, Tunis",t:"Data and BI Intern",d:"ADVANS operational dashboard: ETL workflows, KPIs, interactive reports and PowerApps integration with multidimensional filtering.",p:["data","ai"]},
+{w:"Feb – Jun 2024 · Express Display, Tunis",t:"Full-Stack Intern",d:"Appointment-booking app generator with a Rasa assistant, Exchange calendar sync and web and APK deployment.",p:["fullstack","ai"]},
+{w:"Aug 2023 · Vibracom, Nabeul",t:"Full-Stack Intern",d:"Restaurant management system with invoicing, employee management and a KPI dashboard.",p:["fullstack","data"]}
+];
+/* ================================================= */
+
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const img=([r,f])=>RAW+r+"/main/"+encodeURI(f);
+let cur="all",showAll=false;
+
+function projectCard(p){
+ const th=p.img?`<div class="th"><img src="${img(p.img)}" alt="" loading="lazy" onerror="this.parentNode.remove()"></div>`:"";
+ const ln=(p.links||[]).map(([l,u])=>`<a href="${u}" target="_blank" rel="noopener">${l}</a>`).join("")+(p.note?`<span>${p.note}</span>`:"");
+ return `<article class="pj">${th}<div class="bd"><h3>${esc(p.t)}</h3><p class="res">${esc(p.m)}</p><p>${esc(p.d)}</p><ul class="tg">${p.tags.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><div class="ln">${ln}</div></div></article>`;
+}
+
+function render(){
+ const v=P[cur];
+ document.documentElement.dataset.p=cur;
+ $("role").textContent=v.role;$("headline").textContent=v.h;$("intro").textContent=v.intro;
+ $("ptitle").textContent=v.ptitle;$("ctitle").textContent=v.ctitle;$("ctext").textContent=v.ctext;
+ document.title=`Moulouk El Fekih | ${v.role}`;
+ $("seg").innerHTML=Object.entries(P).map(([k,x])=>`<button type="button" data-k="${k}" aria-pressed="${k===cur}">${x.label}</button>`).join("");
+ const list=projects.filter(p=>cur==="all"?p.f:p.p.includes(cur));
+ const total=projects.filter(p=>cur==="all"||p.p.includes(cur)).length;
+ const shown=cur==="all"&&showAll?projects:list;
+ $("psub").textContent=cur==="all"?"A selection across data, AI and full-stack work. Each view shows more.":"Every project in this area, with results and code where it is public.";
+ $("grid").innerHTML=shown.map(projectCard).join("");
+ $("more").innerHTML=cur==="all"?`<button type="button" id="toggle">${showAll?"Show selected projects only":"Show all "+projects.length+" projects"}</button>`:"";
+ $("stats").innerHTML=v.stats.map(([n,l])=>`<div class="stat"><b>${n==="#"?total:n}</b><span>${l}</span></div>`).join("");
+ $("skillgrid").innerHTML=v.skills.map((k,i)=>`<div class="sk${i<2&&cur!=="all"?" hl":""}"><h3>${k}</h3><p>${skills[k]}</p></div>`).join("");
+ $("tl").innerHTML=jobs.filter(j=>cur==="all"||j.p.includes(cur)).map(j=>`<div><small>${j.w}</small><h3>${j.t}</h3><p>${j.d}</p></div>`).join("");
+ $("cta").innerHTML=`<a class="btn main" data-go="projects" href="#" >See the work</a>`+(CV[cur]?`<a class="btn" href="${CV[cur]}" target="_blank" rel="noopener">Download CV</a>`:"")+`<a class="btn" href="https://github.com/Moulouk1234" target="_blank" rel="noopener">GitHub</a>`;
+}
+
+function setProfile(k,push){
+ if(!P[k])k="all";
+ cur=k;showAll=false;render();
+ if(push)history.replaceState(null,"",k==="all"?location.pathname+location.search:"#"+k);
+}
+document.addEventListener("click",e=>{
+ const b=e.target.closest("[data-k]");if(b){setProfile(b.dataset.k,true);return}
+ if(e.target.id==="toggle"){showAll=!showAll;render();return}
+ const g=e.target.closest("[data-go]");if(g){e.preventDefault();$(g.dataset.go).scrollIntoView()}
+});
+addEventListener("hashchange",()=>setProfile(location.hash.slice(1),false));
+setProfile(location.hash.slice(1),false);
 </script>
 </body>
 </html>
