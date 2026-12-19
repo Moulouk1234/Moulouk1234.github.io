@@ -42,6 +42,7 @@ h1{font-size:clamp(34px,5.6vw,58px);font-weight:800;max-width:15em}
 .seg button[aria-pressed=true]{background:var(--ac);color:var(--bg)}
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
 .btn{display:inline-block;padding:11px 20px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-weight:600;font-size:15px;text-decoration:none}
+button.btn{font-family:inherit;color:var(--ink);cursor:pointer}
 .btn:hover{border-color:var(--ac)}
 .btn.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .stats{display:flex;flex-wrap:wrap;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:30px 0 0}
@@ -124,6 +125,7 @@ footer{color:var(--muted);font-size:13px;padding:32px 0}
 <p>Email: <a href="mailto:elfekih123moulouk@gmail.com">elfekih123moulouk@gmail.com</a></p>
 <div class="cta">
 <a class="btn main" href="https://mail.google.com/mail/?view=cm&fs=1&to=elfekih123moulouk@gmail.com&su=Hello%20Moulouk" target="_blank" rel="noopener">Email me</a>
+<button type="button" class="btn" data-copy="elfekih123moulouk@gmail.com">Copy email</button>
 <a class="btn" href="https://www.linkedin.com/in/moulouk-el-fekih-624018214/" target="_blank" rel="noopener">LinkedIn</a>
 <a class="btn" href="https://github.com/Moulouk1234" target="_blank" rel="noopener">GitHub</a>
 </div></div></section>
@@ -243,7 +245,19 @@ function setProfile(k,push){
  cur=k;showAll=false;render();
  if(push)history.replaceState(null,"",k==="all"?location.pathname+location.search:"#"+k);
 }
+function copyText(t,btn){
+ const label=btn.dataset.label||(btn.dataset.label=btn.textContent);
+ const say=m=>{btn.textContent=m;setTimeout(()=>btn.textContent=label,2200)};
+ const fallback=()=>{
+  const a=document.createElement("textarea");a.value=t;a.setAttribute("readonly","");
+  a.style.cssText="position:fixed;opacity:0";document.body.appendChild(a);a.select();
+  let ok=false;try{ok=document.execCommand("copy")}catch(_){}
+  a.remove();say(ok?"Copied!":"Select the address and copy it");
+ };
+ if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(()=>say("Copied!"),fallback)}else fallback();
+}
 document.addEventListener("click",e=>{
+ const c=e.target.closest("[data-copy]");if(c){copyText(c.dataset.copy,c);return}
  const b=e.target.closest("[data-k]");if(b){setProfile(b.dataset.k,true);return}
  if(e.target.id==="toggle"){showAll=!showAll;render();return}
  const g=e.target.closest("[data-go]");if(g){e.preventDefault();$(g.dataset.go).scrollIntoView()}
