@@ -3,8 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f4f6f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e131b" media="(prefers-color-scheme: dark)">
 <title>Moulouk El Fekih | Data &amp; AI Engineer</title>
 <meta name="description" content="Portfolio of Moulouk El Fekih: Power BI dashboards and data pipelines, LLM/RAG and NLP systems, computer vision, and full-stack apps. Choose a view by role.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Moulouk El Fekih | Data &amp; AI Engineer">
+<meta property="og:description" content="Dashboards and data pipelines, LLM/RAG and NLP systems, computer vision and full-stack apps. Choose a view by role.">
+<meta property="og:image" content="https://moulouk1234.github.io/profile.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='30' text-anchor='middle' fill='white'%3EMF%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -17,42 +26,46 @@
 :root[data-p="ai"]{--ac:#a5b4fc;--ac-soft:#23264d}
 :root[data-p="fullstack"]{--ac:#fbbf24;--ac-soft:#3b2d0e}}
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{font:400 16px/1.6 "IBM Plex Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{font:400 16px/1.6 "IBM Plex Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);transition:background .2s,color .2s}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--ac);outline-offset:3px;border-radius:4px}
+section:focus,main:focus{outline:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;z-index:10;padding:10px 16px;border-radius:8px;background:var(--ink);color:var(--bg);font-weight:600;text-decoration:none}
+.skip:focus{top:12px}
 .wrap{max-width:1040px;margin:0 auto;padding:0 22px}
-h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.1;letter-spacing:-.02em}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
 .top{display:flex;justify-content:space-between;align-items:center;padding:22px 0;gap:16px;flex-wrap:wrap}
 .top b{font:700 18px "Bricolage Grotesque",sans-serif}
-.top nav{display:flex;gap:20px;font-size:14px;color:var(--muted)}
-.top nav a{text-decoration:none;cursor:pointer}.top nav a:hover{color:var(--ink)}
+.top nav{display:flex;gap:6px;font-size:14px;color:var(--muted)}
+.top nav a{text-decoration:none;padding:8px 10px;border-radius:8px}.top nav a:hover{color:var(--ink);background:var(--ac-soft)}
 .hero{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center;padding:36px 0 30px}
-@media(max-width:760px){.hero{grid-template-columns:1fr}.photo{order:-1}}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.photo{order:-1;width:140px;height:140px}}
 .role{color:var(--ac);font-weight:600;margin-bottom:14px}
 h1{font-size:clamp(34px,5.6vw,58px);font-weight:800;max-width:15em}
 .intro{color:var(--muted);font-size:18px;max-width:34em;margin:18px 0 0}
-.photo{width:190px;height:190px;border-radius:50%;object-fit:cover;border:4px solid var(--ac)}
+.photo{width:190px;height:190px;border-radius:50%;object-fit:cover;border:4px solid var(--ac);background:var(--ac-soft)}
 .switch{margin:26px 0 0}
 .switch p{font-size:14px;color:var(--muted);margin-bottom:8px}
 .seg{display:inline-flex;flex-wrap:wrap;gap:6px;padding:5px;background:var(--surface);border:1px solid var(--line);border-radius:14px}
-.seg button{font:600 14px "IBM Plex Sans",sans-serif;padding:9px 16px;border:0;border-radius:10px;background:none;color:var(--muted);cursor:pointer}
+.seg button{font:600 14px "IBM Plex Sans",sans-serif;min-height:44px;padding:9px 16px;border:0;border-radius:10px;background:none;color:var(--muted);cursor:pointer;transition:background .15s,color .15s}
 .seg button:hover{color:var(--ink)}
 .seg button[aria-pressed=true]{background:var(--ac);color:var(--bg)}
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
-.btn{display:inline-block;padding:11px 20px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-weight:600;font-size:15px;text-decoration:none}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:10px 20px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-weight:600;font-size:15px;text-decoration:none;transition:border-color .15s}
 button.btn{font-family:inherit;color:var(--ink);cursor:pointer}
 .btn:hover{border-color:var(--ac)}
 .btn.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .stats{display:flex;flex-wrap:wrap;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:30px 0 0}
 .stat{flex:1 1 180px;padding:20px 22px 20px 0}
-.stat b{display:block;font:800 34px "Bricolage Grotesque",sans-serif;color:var(--ac)}
+.stat b{display:block;font:800 34px "Bricolage Grotesque",sans-serif;color:var(--ac);font-variant-numeric:tabular-nums}
 .stat span{font-size:14px;color:var(--muted)}
-section{padding:64px 0 0}
+section{padding:64px 0 0;scroll-margin-top:8px}
 h2{font-size:32px;font-weight:800}
 .sub{color:var(--muted);margin:8px 0 28px;max-width:40em}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(310px,100%),1fr));gap:22px}
 .pj{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
 .th{aspect-ratio:16/9;background:var(--ac-soft);border-bottom:1px solid var(--line)}
 .th img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
@@ -63,10 +76,11 @@ h2{font-size:32px;font-weight:800}
 .tg{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin-top:auto}
 .tg li{font-size:12.5px;padding:3px 9px;border-radius:6px;background:var(--ac-soft)}
 .ln{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;font-weight:600;padding-top:4px}
-.ln a{color:var(--ac)}.ln span{color:var(--muted);font-weight:400}
+.ln a{color:var(--ac);padding:4px 0}.ln span{color:var(--muted);font-weight:400;padding:4px 0}
 .more{margin-top:24px}
-.more button{font:600 15px "IBM Plex Sans",sans-serif;padding:11px 20px;border-radius:10px;border:1px solid var(--ink);background:none;color:var(--ink);cursor:pointer}
-.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.more button{font:600 15px "IBM Plex Sans",sans-serif;min-height:44px;padding:10px 20px;border-radius:10px;border:1px solid var(--ink);background:none;color:var(--ink);cursor:pointer}
+.more button:hover{background:var(--ac-soft)}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:16px}
 .sk{border-top:3px solid var(--line);padding-top:12px}
 .sk.hl{border-color:var(--ac)}
 .sk h3{font-size:17px;margin-bottom:8px}
@@ -77,18 +91,23 @@ h2{font-size:32px;font-weight:800}
 .tl small{color:var(--muted);font-size:14px}
 .tl h3{font-size:19px;margin:2px 0 4px}
 .tl p{color:var(--muted);font-size:15px;max-width:44em}
-.edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:20px}
 .edu h3{font-size:18px;margin:2px 0 4px}.edu small{color:var(--muted)}.edu p{color:var(--muted);font-size:15px}
 .contact{margin-top:64px;padding:48px 28px;background:var(--ac-soft);border-radius:16px}
 .contact p{color:var(--muted);margin:10px 0 0;max-width:36em}
-footer{color:var(--muted);font-size:13px;padding:32px 0}
+.contact a:not(.btn){color:var(--ink)}
+footer{color:var(--muted);font-size:13px;padding:32px 0;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{text-decoration:none}footer a:hover{text-decoration:underline}
+@media print{.top nav,.switch,.cta,.more,.skip,footer a{display:none}body{background:#fff;color:#000}.pj{break-inside:avoid}.th{display:none}}
 </style>
 </head>
 <body>
+<a class="skip" href="#projects" data-go="projects">Skip to projects</a>
 <div class="wrap">
 <header class="top"><b>Moulouk El Fekih</b>
-<nav aria-label="Sections"><a data-go="projects">Projects</a><a data-go="skills">Skills</a><a data-go="experience">Experience</a><a data-go="contact">Contact</a></nav></header>
+<nav aria-label="Sections"><a href="#projects" data-go="projects">Projects</a><a href="#skills" data-go="skills">Skills</a><a href="#experience" data-go="experience">Experience</a><a href="#contact" data-go="contact">Contact</a></nav></header>
 
+<main id="main">
 <div class="hero">
 <div>
 <p class="role" id="role"></p>
@@ -98,38 +117,39 @@ footer{color:var(--muted);font-size:13px;padding:32px 0}
 <div class="seg" id="seg" role="group" aria-labelledby="switchlabel"></div></div>
 <div class="cta" id="cta"></div>
 </div>
-<img class="photo" src="profile.png" alt="Portrait of Moulouk El Fekih" onerror="this.remove()">
+<img class="photo" src="profile.png" width="190" height="190" fetchpriority="high" alt="Portrait of Moulouk El Fekih" onerror="this.remove()">
 </div>
 <div class="stats" id="stats"></div>
 
-<section id="projects">
+<section id="projects" tabindex="-1">
 <h2 id="ptitle">Projects</h2>
 <p class="sub" id="psub"></p>
 <div class="grid" id="grid"></div>
 <div class="more" id="more"></div>
 </section>
 
-<section id="skills"><h2>Skills</h2><p class="sub">The groups most relevant to the selected role come first.</p><div class="skills" id="skillgrid"></div></section>
+<section id="skills" tabindex="-1"><h2>Skills</h2><p class="sub">The groups most relevant to the selected role come first.</p><div class="skills" id="skillgrid"></div></section>
 
-<section id="experience"><h2>Experience</h2><p class="sub">Internships and professional projects.</p><div class="tl" id="tl"></div></section>
+<section id="experience" tabindex="-1"><h2>Experience</h2><p class="sub">Internships and professional projects.</p><div class="tl" id="tl"></div></section>
 
-<section><h2>Education and achievements</h2><p class="sub"></p>
+<section id="education" tabindex="-1"><h2 style="margin-bottom:28px">Education and achievements</h2>
 <div class="edu">
 <div><small>2023 – 2026</small><h3>Engineering degree, Data and Decision Systems</h3><p>ENET’Com, Sfax, Tunisia</p></div>
 <div><small>2020 – 2023</small><h3>Bachelor’s degree, Information Systems Development</h3><p>ISET Nabeul, Tunisia</p></div>
 <div><small>Achievements</small><h3>Winner of MindShift and CodeWarriors</h3><p>Azure AI-900, DP-900 and MS-900 certified. Former Secretary General of the IEEE Student Branch.</p></div>
 </div></section>
 
-<section id="contact"><div class="contact">
+<section id="contact" tabindex="-1"><div class="contact">
 <h2 id="ctitle"></h2><p id="ctext"></p>
 <p>Email: <a href="mailto:elfekih123moulouk@gmail.com">elfekih123moulouk@gmail.com</a></p>
 <div class="cta">
-<a class="btn main" href="https://mail.google.com/mail/?view=cm&fs=1&to=elfekih123moulouk@gmail.com&su=Hello%20Moulouk" target="_blank" rel="noopener">Email me</a>
-<button type="button" class="btn" data-copy="elfekih123moulouk@gmail.com">Copy email</button>
-<a class="btn" href="https://www.linkedin.com/in/moulouk-el-fekih-624018214/" target="_blank" rel="noopener">LinkedIn</a>
-<a class="btn" href="https://github.com/Moulouk1234" target="_blank" rel="noopener">GitHub</a>
+<a class="btn main" href="mailto:elfekih123moulouk@gmail.com?subject=Hello%20Moulouk">Email me</a>
+<button type="button" class="btn" data-copy="elfekih123moulouk@gmail.com" aria-live="polite">Copy email</button>
+<a class="btn" href="https://www.linkedin.com/in/moulouk-el-fekih-624018214/" target="_blank" rel="noopener">LinkedIn<span class="sr"> (opens in new tab)</span></a>
+<a class="btn" href="https://github.com/Moulouk1234" target="_blank" rel="noopener">GitHub<span class="sr"> (opens in new tab)</span></a>
 </div></div></section>
-<footer>© 2026 Moulouk El Fekih. Nabeul, Tunisia.</footer>
+</main>
+<footer><span>© 2026 Moulouk El Fekih. Nabeul, Tunisia.</span><a href="#main" data-go="main">Back to top</a></footer>
 </div>
 
 <script>
@@ -215,13 +235,13 @@ const jobs=[
 /* ================================================= */
 
 const $=id=>document.getElementById(id);
-const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
 const img=([r,f])=>RAW+r+"/main/"+encodeURI(f);
 let cur="all",showAll=false;
 
 function projectCard(p){
- const th=p.img?`<div class="th"><img src="${img(p.img)}" alt="" loading="lazy" onerror="this.parentNode.remove()"></div>`:"";
- const ln=(p.links||[]).map(([l,u])=>`<a href="${u}" target="_blank" rel="noopener">${l}</a>`).join("")+(p.note?`<span>${p.note}</span>`:"");
+ const th=p.img?`<div class="th"><img src="${img(p.img)}" width="640" height="360" alt="Screenshot of ${esc(p.t)}" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></div>`:"";
+ const ln=(p.links||[]).map(([l,u])=>`<a href="${u}" target="_blank" rel="noopener">${l}<span class="sr"> for ${esc(p.t)} (opens in new tab)</span></a>`).join("")+(p.note?`<span>${p.note}</span>`:"");
  return `<article class="pj">${th}<div class="bd"><h3>${esc(p.t)}</h3><p class="res">${esc(p.m)}</p><p>${esc(p.d)}</p><ul class="tg">${p.tags.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><div class="ln">${ln}</div></div></article>`;
 }
 
@@ -235,19 +255,20 @@ function render(){
  const list=projects.filter(p=>cur==="all"?p.f:p.p.includes(cur));
  const total=projects.filter(p=>cur==="all"||p.p.includes(cur)).length;
  const shown=cur==="all"&&showAll?projects:list;
- $("psub").textContent=cur==="all"?"A selection across data, AI and full-stack work. Each view shows more.":"Every project in this area, with results and code where it is public.";
+ $("psub").textContent=cur==="all"?`Showing ${shown.length} of ${projects.length} projects across data, AI and full-stack work. Each role view shows more.`:`Every project in this area (${total}), with results and code where it is public.`;
  $("grid").innerHTML=shown.map(projectCard).join("");
- $("more").innerHTML=cur==="all"?`<button type="button" id="toggle">${showAll?"Show selected projects only":"Show all "+projects.length+" projects"}</button>`:"";
+ $("more").innerHTML=cur==="all"?`<button type="button" id="toggle" aria-expanded="${showAll}">${showAll?"Show selected projects only":"Show all "+projects.length+" projects"}</button>`:"";
  $("stats").innerHTML=v.stats.map(([n,l])=>`<div class="stat"><b>${n==="#"?total:n}</b><span>${l}</span></div>`).join("");
  $("skillgrid").innerHTML=v.skills.map((k,i)=>`<div class="sk${i<2&&cur!=="all"?" hl":""}"><h3>${k}</h3><p>${skills[k]}</p></div>`).join("");
  $("tl").innerHTML=jobs.filter(j=>cur==="all"||j.p.includes(cur)).map(j=>`<div><small>${j.w}</small><h3>${j.t}</h3><p>${j.d}</p></div>`).join("");
- $("cta").innerHTML=`<a class="btn main" data-go="projects" href="#" >See the work</a>`+(CV[cur]?`<a class="btn" href="${CV[cur]}" target="_blank" rel="noopener">Download CV</a>`:"")+`<a class="btn" href="https://github.com/Moulouk1234" target="_blank" rel="noopener">GitHub</a>`;
+ $("cta").innerHTML=`<a class="btn main" href="#projects" data-go="projects">See the work</a>`+(CV[cur]?`<a class="btn" href="${CV[cur]}" target="_blank" rel="noopener">Download CV<span class="sr"> (opens in new tab)</span></a>`:"")+`<a class="btn" href="https://github.com/Moulouk1234" target="_blank" rel="noopener">GitHub<span class="sr"> (opens in new tab)</span></a>`;
 }
 
 function setProfile(k,push){
  if(!P[k])k="all";
  cur=k;showAll=false;render();
  if(push)history.replaceState(null,"",k==="all"?location.pathname+location.search:"#"+k);
+ if(push){const b=document.querySelector(`[data-k="${k}"]`);if(b)b.focus({preventScroll:true})}
 }
 function copyText(t,btn){
  const label=btn.dataset.label||(btn.dataset.label=btn.textContent);
@@ -263,10 +284,12 @@ function copyText(t,btn){
 document.addEventListener("click",e=>{
  const c=e.target.closest("[data-copy]");if(c){copyText(c.dataset.copy,c);return}
  const b=e.target.closest("[data-k]");if(b){setProfile(b.dataset.k,true);return}
- if(e.target.id==="toggle"){showAll=!showAll;render();return}
- const g=e.target.closest("[data-go]");if(g){e.preventDefault();$(g.dataset.go).scrollIntoView()}
+ const t=e.target.closest("#toggle");
+ if(t){showAll=!showAll;render();const n=$("toggle");if(n)n.focus({preventScroll:true});return}
+ const g=e.target.closest("[data-go]");
+ if(g){e.preventDefault();const s=$(g.dataset.go);s.scrollIntoView();s.focus({preventScroll:true})}
 });
-addEventListener("hashchange",()=>setProfile(location.hash.slice(1),false));
+addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(P[h])setProfile(h,false)});
 setProfile(location.hash.slice(1),false);
 </script>
 </body>
